@@ -1,0 +1,220 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+  <title>K7RV Dupe Server</title>
+  <meta name="description" content="Official K7RV Dupe Minecraft Server. Join with IP k7rv.aternos.me">
+
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: url("https://wallpaperaccess.com/full/4842462.png") repeat;
+      background-size: 300px;
+      color: white;
+      text-align: center;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.8);
+      z-index: -1;
+    }
+
+    header {
+      padding: 80px 20px 40px;
+    }
+
+    h1 {
+      font-family: 'Press Start 2P', cursive;
+      font-size: 2.2rem;
+      color: #f97316;
+      text-shadow: 0 0 20px rgba(249,115,22,0.9);
+    }
+
+    .subtitle {
+      font-size: 1.2rem;
+      margin-top: 15px;
+      opacity: 0.9;
+    }
+
+    .card {
+      background: rgba(15, 23, 42, 0.9);
+      border: 2px solid #f97316;
+      border-radius: 18px;
+      padding: 30px;
+      margin: 25px auto;
+      max-width: 750px;
+      box-shadow: 0 0 25px rgba(249,115,22,0.2);
+    }
+
+    h2 {
+      color: #f97316;
+    }
+
+    .ip-box {
+      font-size: 1.6rem;
+      background: #020617;
+      padding: 18px;
+      border-radius: 12px;
+      margin: 20px 0;
+      cursor: pointer;
+      border: 1px solid #f97316;
+      transition: 0.3s;
+    }
+
+    .ip-box:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 15px #f97316;
+    }
+
+    .status-online {
+      color: #4ade80;
+      font-size: 1.4rem;
+      font-weight: bold;
+    }
+
+    .status-offline {
+      color: #ef4444;
+      font-size: 1.4rem;
+      font-weight: bold;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 16px 34px;
+      font-size: 1.2rem;
+      color: white;
+      background: #5865F2;
+      border-radius: 14px;
+      text-decoration: none;
+      transition: 0.3s;
+      font-weight: bold;
+    }
+
+    .btn:hover {
+      transform: scale(1.08);
+      box-shadow: 0 0 20px rgba(88,101,242,0.7);
+    }
+
+    .about-text {
+      font-size: 1.15rem;
+      line-height: 1.7;
+    }
+
+    .back {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 12px 24px;
+      background: #f97316;
+      color: white;
+      text-decoration: none;
+      border-radius: 10px;
+      font-weight: bold;
+    }
+
+    footer {
+      margin-top: 50px;
+      padding: 25px;
+      opacity: 0.7;
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>💎 K7RV DUPE SERVER</h1>
+    <p class="subtitle">Official Dupe Minecraft Server</p>
+  </header>
+
+  <div class="card">
+    <h2>🎮 Server IP</h2>
+    <div class="ip-box" onclick="copyIP()">
+      k7rv.aternos.me
+    </div>
+    <p>(Click to copy IP)</p>
+  </div>
+
+  <div class="card">
+    <h2>📡 Live Server Status</h2>
+    <p id="status" class="status-offline">Checking server...</p>
+    <p id="players">Loading player count...</p>
+  </div>
+
+  <div class="card">
+    <h2>📖 About The Server</h2>
+    <p class="about-text">
+      K7RV Dupe is a Minecraft dupe server focused on freedom, PvP,
+      and experimental gameplay. Players can enjoy chaotic survival,
+      duping mechanics, and a fun community-driven experience.
+      <br><br>
+      The server is hosted on Aternos and managed by <strong>k7rv</strong>.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>👑 Owner</h2>
+    <p style="font-size: 1.5rem;">k7rv</p>
+  </div>
+
+  <div class="card">
+    <h2>💬 Join The Discord</h2>
+    <a class="btn" href="https://discord.gg/XHs9CNC5td" target="_blank">
+      Join Discord
+    </a>
+  </div>
+
+  <a class="back" href="/">⬅ Back to Main Website</a>
+
+  <footer>
+    © 2026 K7RV Dupe Server | Hosted on Aternos | Not affiliated with Mojang
+  </footer>
+
+  <script>
+    function copyIP() {
+      navigator.clipboard.writeText("k7rv.aternos.me");
+      alert("K7RV IP copied!");
+    }
+
+    async function checkServer() {
+      try {
+        const response = await fetch("https://api.mcstatus.io/v2/status/java/k7rv.aternos.me");
+        const data = await response.json();
+
+        const statusEl = document.getElementById("status");
+        const playersEl = document.getElementById("players");
+
+        if (data.online) {
+          statusEl.textContent = "🟢 Server Online";
+          statusEl.className = "status-online";
+
+          if (data.players) {
+            playersEl.textContent = `👥 Players: ${data.players.online} / ${data.players.max}`;
+          } else {
+            playersEl.textContent = "👥 Players: Online";
+          }
+        } else {
+          statusEl.textContent = "🔴 Server Offline";
+          statusEl.className = "status-offline";
+          playersEl.textContent = "Server offline or starting (Aternos)";
+        }
+      } catch (error) {
+        document.getElementById("status").textContent = "⚠️ Status check failed";
+      }
+    }
+
+    checkServer();
+    setInterval(checkServer, 10000);
+  </script>
+
+</body>
+</html>
